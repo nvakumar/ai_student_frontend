@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-student-backend
+    env: python
+    plan: starter
+    region: oregon
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: MODEL_PATH
+        value: model.tflite
+
+  - type: static
+    name: ai-student-frontend
+    rootDir: frontend
+    buildCommand: "npm install && npm run build"
+    publishDir: "dist"
+    envVars:
+      - key: VITE_BACKEND_URL
+        value: https://ai-student-backend.onrender.com

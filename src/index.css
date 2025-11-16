@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* custom tokens */
+:root{
+  --glass: rgba(255,255,255,0.7);
+}
+
+/* subtle floating card animation */
+@keyframes floaty {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.rounded-2xl { animation: floaty 6s ease-in-out infinite; }
+
+/* nice focus ring */
+button:focus {
+  outline: none;
+  box-shadow: 0 10px 30px rgba(99,102,241,0.12), 0 0 0 4px rgba(99,102,241,0.06);
+}
+
+/* small scrollbar styling for analytics lists */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.08); border-radius: 999px; }
